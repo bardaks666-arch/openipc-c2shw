@@ -2,7 +2,7 @@ diff --git a/arch/arm/boot/dts/hi3518ev20x-demb.dts b/arch/arm/boot/dts/hi3518ev
 index 24f71f5..536715c 100644
 --- a/arch/arm/boot/dts/hi3518ev20x-demb.dts
 +++ b/arch/arm/boot/dts/hi3518ev20x-demb.dts
-@@ -140,6 +140,24 @@
+@@ -140,6 +140,26 @@
  
  &mmc1_sd {
  	status = "okay";
