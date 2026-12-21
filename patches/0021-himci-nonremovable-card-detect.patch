@@ -1,0 +1,12 @@
+--- a/drivers/mmc/host/himci/himci.c
++++ b/drivers/mmc/host/himci/himci.c
+@@ -157,6 +157,9 @@
+ static unsigned int himci_sys_card_detect(struct himci_host *host)
+ {
+ 	unsigned int card_status;
++
++	if (host->mmc && (host->mmc->caps & MMC_CAP_NONREMOVABLE))
++		return 0;
+ 
+ 	card_status = readl(host->base + MCI_CDETECT);
+ 	card_status &= (HIMCI_CARD0 << host->port);
