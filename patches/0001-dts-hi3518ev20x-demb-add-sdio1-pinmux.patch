@@ -1,0 +1,29 @@
+diff --git a/arch/arm/boot/dts/hi3518ev20x-demb.dts b/arch/arm/boot/dts/hi3518ev20x-demb.dts
+index 24f71f5..536715c 100644
+--- a/arch/arm/boot/dts/hi3518ev20x-demb.dts
++++ b/arch/arm/boot/dts/hi3518ev20x-demb.dts
+@@ -140,6 +140,24 @@
+ 
+ &mmc1_sd {
+ 	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdio1_pins>;
++	cap-sdio-irq;
++	non-removable;
++};
++
++&pmux {
++	sdio1_pins: sdio1_pins {
++		pinctrl-single,pins = <
++			0x10 4
++			0x18 4
++			0x1c 4
++			0x20 4
++			0x24 4
++			0x28 4
++			0x34 4
++		>;
++	};
+ };
+ 
+ &i2c_bus0 {
