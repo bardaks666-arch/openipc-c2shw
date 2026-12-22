@@ -1,0 +1,16 @@
+#!/bin/sh
+
+case "$1" in
+	start)
+		# sys_config.ko in S70vendor resets these pads to RMII (0x1); restore SDIO1 (0x3)
+		for off in 10 14 18 1c 20 24 28 2c 34; do
+			devmem "0x200f00$off" 32 0x3
+		done
+		;;
+	stop)
+		;;
+	*)
+		echo "Usage: $0 {start|stop}"
+		exit 1
+		;;
+esac

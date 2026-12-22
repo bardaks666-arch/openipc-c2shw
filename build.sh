@@ -54,6 +54,8 @@ install -m 644 "$KPATCH_SRC" "$KPATCH_DST"
 echo "== 3/6 firmware + overlay"
 install -d general/overlay/lib/firmware/mrvl
 install -m 644 "$FW_BIN" general/overlay/lib/firmware/mrvl/sd8801_uapsta.bin
+install -d general/overlay/etc/init.d
+install -m 755 "$HERE/overlay/etc/init.d/S71sdio" general/overlay/etc/init.d/S71sdio
 mkdir -p general/overlay/etc
 touch general/overlay/etc/modules
 grep -qx 'mwifiex_sdio' general/overlay/etc/modules || echo 'mwifiex_sdio' >> general/overlay/etc/modules
