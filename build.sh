@@ -24,12 +24,15 @@ PATCH_SRC="$HERE/patches/0001-dts-hi3518ev20x-demb-add-sdio1-pinmux.patch"
 PATCH_DST="general/package/all-patches/linux/0020-hi3518ev20x-demb-add-sdio1-pinmux.patch"
 KPATCH_SRC="$HERE/patches/0021-himci-nonremovable-card-detect.patch"
 KPATCH_DST="general/package/all-patches/linux/0021-himci-nonremovable-card-detect.patch"
+RPATCH_SRC="$HERE/patches/0022-himci-sysfs-rescan.patch"
+RPATCH_DST="general/package/all-patches/linux/0022-himci-sysfs-rescan.patch"
 FW_BIN="$HERE/overlay/lib/firmware/mrvl/sd8801_uapsta.bin"
 
 command -v make >/dev/null || { echo "make not found" >&2; exit 1; }
 command -v git  >/dev/null || { echo "git not found"  >&2; exit 1; }
 [ -f "$PATCH_SRC" ] || { echo "missing $PATCH_SRC" >&2; exit 1; }
 [ -f "$KPATCH_SRC" ] || { echo "missing $KPATCH_SRC" >&2; exit 1; }
+[ -f "$RPATCH_SRC" ] || { echo "missing $RPATCH_SRC" >&2; exit 1; }
 [ -f "$FW_BIN" ]    || { echo "missing $FW_BIN" >&2; exit 1; }
 
 mkdir -p "$WORK"
@@ -50,6 +53,7 @@ grep -q '^CONFIG_MWIFIEX_SDIO=m$' "$KCONFIG" || echo 'CONFIG_MWIFIEX_SDIO=m' >> 
 echo "== 2/6 kernel patches: SDIO1 pinmux + himci non-removable detect"
 install -m 644 "$PATCH_SRC" "$PATCH_DST"
 install -m 644 "$KPATCH_SRC" "$KPATCH_DST"
+install -m 644 "$RPATCH_SRC" "$RPATCH_DST"
 
 echo "== 3/6 firmware + overlay"
 install -d general/overlay/lib/firmware/mrvl
