@@ -1,0 +1,38 @@
+--- a/drivers/mmc/host/himci/himci.c
++++ b/drivers/mmc/host/himci/himci.c
+@@ -1489,5 +1489,26 @@
+ 	return 0;
+ }
+ 
++static ssize_t rescan_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct mmc_host *mmc = dev_get_drvdata(dev);
++	struct himci_host *host;
++
++	if (!mmc)
++		return -ENODEV;
++	host = mmc_priv(mmc);
++	del_timer_sync(&host->timer);
++	mmc_remove_host(mmc);
++	himci_init_host(host);
++	host->card_status = himci_sys_card_detect(host);
++	pr_info("himci rescan: devid=%u card_status=%u\n",
++		host->devid, host->card_status);
++	mmc_add_host(mmc);
++	add_timer(&host->timer);
++	return count;
++}
++static DEVICE_ATTR_WO(rescan);
++
+ static int __init himci_probe(struct platform_device *pdev)
+ {
+@@ -1610,7 +1631,8 @@
+ 	}
+ 
+ 	mmc_add_host(mmc);
++	device_create_file(&pdev->dev, &dev_attr_rescan);
+ 	return 0;
+ out:
+ 	if (host) {
+ 		del_timer(&host->timer);
